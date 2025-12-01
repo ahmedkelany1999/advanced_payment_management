@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Dashboard Action -->
+    <record id="action_payment_dashboard" model="ir.actions.act_window">
+        <field name="name">Payment Dashboard</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">graph,pivot,tree,form</field>
+        <field name="context">{
+            'search_default_posted': 1,
+            'search_default_allocated': 1,
+            'search_default_group_salesperson': 1
+        }</field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_account_payment_graph" model="ir.ui.view">
+        <field name="name">account.payment.graph</field>
+        <field name="model">account.payment</field>
+        <field name="arch" type="xml">
+            <graph string="Payment Analysis" type="bar" stacked="True">
+                <field name="salesperson_id" type="row"/>
+                <field name="date" type="col" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_account_payment_pivot" model="ir.ui.view">
+        <field name="name">account.payment.pivot</field>
+        <field name="model">account.payment</field>
+        <field name="arch" type="xml">
+            <pivot string="Payment Analysis">
+                <field name="salesperson_id" type="row"/>
+                <field name="department_id" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Menu Structure -->
+    <menuitem id="menu_payment_management_root"
+              name="Payment Management"
+              sequence="60"
+              groups="group_own_payments"/>
+
+    <menuitem id="menu_payment_dashboard"
+              name="Dashboard"
+              parent="menu_payment_management_root"
+              action="action_payment_dashboard"
+              sequence="1"/>
+
+    <menuitem id="menu_my_invoices"
+              name="My Invoices"
+              parent="menu_payment_management_root"
+              action="account.action_move_out_invoice_type"
+              sequence="10"/>
+
+    <menuitem id="menu_my_payments"
+              name="My Payments"
+              parent="menu_payment_management_root"
+              action="account.action_account_payments"
+              sequence="20"/>
+    
+    <menuitem id="menu_unallocated_payments"
+              name="Unallocated Payments"
+              parent="menu_payment_management_root"
+              action="action_unallocated_payments"
+              sequence="25"
+              groups="group_department_payments"/>
+
+</odoo>

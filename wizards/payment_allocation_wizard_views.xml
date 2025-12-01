@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_payment_allocation_wizard_form" model="ir.ui.view">
+        <field name="name">payment.allocation.wizard.form</field>
+        <field name="model">payment.allocation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Allocate Payments">
+                <group>
+                    <field name="allocation_type" widget="radio"/>
+                    <field name="salesperson_id" 
+                           invisible="allocation_type == 'auto'"
+                           required="allocation_type == 'manual'"/>
+                    <field name="unallocated_count" readonly="1"/>
+                </group>
+                
+                <notebook>
+                    <page string="Payments">
+                        <field name="payment_ids" nolabel="1">
+                            <list decoration-warning="is_allocated == False">
+                                <field name="date"/>
+                                <field name="partner_id"/>
+                                <field name="amount" sum="Total"/>
+                                <field name="currency_id" optional="hide"/>
+                                <field name="salesperson_id"/>
+                                <field name="is_allocated" column_invisible="1"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                
+                <footer>
+                    <button string="Allocate Payments" name="action_allocate" 
+                            type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_payment_allocation_wizard" model="ir.actions.act_window">
+        <field name="name">Allocate Unallocated Payments</field>
+        <field name="res_model">payment.allocation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_view_types">list</field>
+    </record>
+    
+    <menuitem id="menu_payment_allocation_wizard"
+              name="Allocate Wizard"
+              parent="menu_payment_management_root"
+              action="action_payment_allocation_wizard"
+              sequence="30"
+              groups="group_department_payments"/>
+
+</odoo>

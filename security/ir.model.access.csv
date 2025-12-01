@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_move_own,account.move.own,account.model_account_move,group_own_payments,1,1,1,0
+access_account_move_dept,account.move.dept,account.model_account_move,group_department_payments,1,1,1,0
+access_account_move_all,account.move.all,account.model_account_move,group_all_payments,1,1,1,1
+access_account_move_line_own,account.move.line.own,account.model_account_move_line,group_own_payments,1,1,1,0
+access_account_move_line_dept,account.move.line.dept,account.model_account_move_line,group_department_payments,1,1,1,0
+access_account_move_line_all,account.move.line.all,account.model_account_move_line,group_all_payments,1,1,1,1
+access_account_payment_own,account.payment.own,account.model_account_payment,group_own_payments,1,0,0,0
+access_account_payment_dept,account.payment.dept,account.model_account_payment,group_department_payments,1,1,1,0
+access_account_payment_all,account.payment.all,account.model_account_payment,group_all_payments,1,1,1,1
+access_payment_allocation_wizard,payment.allocation.wizard,model_payment_allocation_wizard,group_department_payments,1,1,1,1

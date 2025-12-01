@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_payment" model="ir.ui.view">
+        <field name="name">res.partner.form.payment</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_my_receivable" type="object"
+                        class="oe_stat_button" icon="fa-money"
+                        groups="advanced_payment_management.group_own_payments"
+                        invisible="my_total_due == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="my_total_due" widget="monetary"/>
+                        </span>
+                        <span class="o_stat_text">My Receivable</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

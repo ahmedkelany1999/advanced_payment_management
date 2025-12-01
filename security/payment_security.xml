@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Security Category -->
+        <record id="module_category_payment_management" model="ir.module.category">
+            <field name="name">Payment Management</field>
+            <field name="description">Control access to payment tracking</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- REQUIREMENT 6: User Groups (3 Levels) -->
+        
+        <!-- Level 1: Own Payments Only -->
+        <record id="group_own_payments" model="res.groups">
+            <field name="name">Own Payments Only</field>
+            <field name="comment">View personal payments only</field>
+        </record>
+
+        <!-- Level 2: Department Manager -->
+        <record id="group_department_payments" model="res.groups">
+            <field name="name">Department Payment Manager</field>
+            <field name="comment">View department payments</field>
+            <field name="implied_ids" eval="[(4, ref('group_own_payments'))]"/>
+        </record>
+
+        <!-- Level 3: System Administrator -->
+        <record id="group_all_payments" model="res.groups">
+            <field name="name">Payment System Administrator</field>
+            <field name="comment">Full system access</field>
+            <field name="implied_ids" eval="[(4, ref('group_department_payments'))]"/>
+        </record>
+
+        <!-- REQUIREMENT 7: Record Rules on account.move -->
+        
+        <record id="account_move_own_rule" model="ir.rule">
+            <field name="name">Own Invoices</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="domain_force">[('invoice_user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_own_payments'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="account_move_department_rule" model="ir.rule">
+            <field name="name">Department Invoices</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="domain_force">[
+                '|',
+                ('invoice_user_id', '=', user.id),
+                ('department_id', 'in', user.employee_id.department_id.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_department_payments'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="account_move_all_rule" model="ir.rule">
+            <field name="name">All Invoices</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_all_payments'))]"/>
+        </record>
+
+        <!-- REQUIREMENT 7: Record Rules on account.move.line -->
+        
+        <record id="account_move_line_own_rule" model="ir.rule">
+            <field name="name">Own Invoice Lines</field>
+            <field name="model_id" ref="account.model_account_move_line"/>
+            <field name="domain_force">[('salesperson_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_own_payments'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="account_move_line_department_rule" model="ir.rule">
+            <field name="name">Department Invoice Lines</field>
+            <field name="model_id" ref="account.model_account_move_line"/>
+            <field name="domain_force">[
+                '|',
+                ('salesperson_id', '=', user.id),
+                ('department_id', 'in', user.employee_id.department_id.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_department_payments'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="account_move_line_all_rule" model="ir.rule">
+            <field name="name">All Invoice Lines</field>
+            <field name="model_id" ref="account.model_account_move_line"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_all_payments'))]"/>
+        </record>
+
+        <!-- Record Rules on account.payment -->
+        
+        <record id="account_payment_own_rule" model="ir.rule">
+            <field name="name">Own Payments</field>
+            <field name="model_id" ref="account.model_account_payment"/>
+            <field name="domain_force">[('salesperson_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_own_payments'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="account_payment_department_rule" model="ir.rule">
+            <field name="name">Department Payments</field>
+            <field name="model_id" ref="account.model_account_payment"/>
+            <field name="domain_force">[
+                '|',
+                ('salesperson_id', '=', user.id),
+                ('department_id', 'in', user.employee_id.department_id.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_department_payments'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="account_payment_all_rule" model="ir.rule">
+            <field name="name">All Payments</field>
+            <field name="model_id" ref="account.model_account_payment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_all_payments'))]"/>
+        </record>
+
+    </data>
+</odoo>

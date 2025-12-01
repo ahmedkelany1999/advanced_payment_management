@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="action_payment_report" model="ir.actions.report">
+        <field name="name">Payment Report</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">advanced_payment_management.report_payment_document</field>
+        <field name="report_file">advanced_payment_management.report_payment_document</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_payment_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Payment Report</h2>
+                        <hr class="mt-4 mb-4"/>
+                        
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Payment:</strong>
+                                <p><span t-field="o.name"/></p>
+                            </div>
+                            <div class="col-6">
+                                <strong>Date:</strong>
+                                <p><span t-field="o.date"/></p>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>Salesperson:</strong>
+                                <p><span t-field="o.salesperson_id"/></p>
+                            </div>
+                            <div class="col-6">
+                                <strong>Department:</strong>
+                                <p><span t-field="o.department_id"/></p>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>Customer:</strong>
+                                <p><span t-field="o.partner_id"/></p>
+                            </div>
+                            <div class="col-6">
+                                <strong>Amount:</strong>
+                                <p><strong><span t-field="o.amount"/></strong></p>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-5">Linked Invoices</h3>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Date</th>
+                                    <th class="text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.reconciled_invoice_ids" t-as="invoice">
+                                    <td><span t-field="invoice.name"/></td>
+                                    <td><span t-field="invoice.invoice_date"/></td>
+                                    <td class="text-right"><span t-field="invoice.amount_total"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
